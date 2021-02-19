@@ -1,6 +1,5 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
-* Calculate Loss
 * DataLoader
 * RunTime Optimization
 * Multi GPU
