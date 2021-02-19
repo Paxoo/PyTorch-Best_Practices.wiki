@@ -9,7 +9,15 @@ Welcome to the PyTorch-Best_Practices wiki!
 * Hyperparameter Tuning
 * Performance Profiling
 
+## Tutorials
+Offical: 
+[PyTorch Tutorials](https://pytorch.org/tutorials/)
 
+This is a curated list of tutorials, projects, libraries, videos, papers, books
+[The incredible PyTorch](https://github.com/ritchieng/the-incredible-pytorch)
+
+This repository introduces the fundamental concepts of PyTorch
+[Examples](https://github.com/jcjohnson/pytorch-examples)
 
 
 ## Do's and Don't's
