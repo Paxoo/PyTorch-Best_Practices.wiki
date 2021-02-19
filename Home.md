@@ -7,6 +7,7 @@ Welcome to the PyTorch-Best_Practices wiki!
 * Tensorboard
 * Hyperparameter Tuning
 * Performance Profiling
+* Mixed Precisioin (AMP)
 
 ## Tutorials
 Offical: 
