@@ -48,4 +48,9 @@ def myCrossEntropyLoss(outputs, labels):
     outputs = outputs[range(batch_size), labels] # pick the values corresponding to the labels
     return -torch.sum(outputs)/num_examples
 
+...
+output = model(input)
+loss = myCrossEntropyLoss(outputs, labels)`
+loss.backward()
+...
 ```
