@@ -1,4 +1,16 @@
 Welcome to the PyTorch-Best_Practices wiki!
+## ToDo
+* Calculate Loss
+* DataLoader
+* RunTime Optimization
+* Multi GPU
+* Transfer Learning
+* Tensorboard
+* Hyperparameter Tuning
+* Performance Profiling
+
+
+
 
 ## Do's and Don't's
 **Avoid Numpy Code in the forward method of a nn.Module**
