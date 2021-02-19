@@ -8,6 +8,9 @@ The current loss average of the batch will be added to `running_loss`, printed a
 for epoch in range(..):
     running_loss = 0
     for batch in train_data:
+        ...
+        loss.backward()
+        optimizer.step()
         running_loss += loss.item()
 
         if i % 2000 == 1999:    # print every 2000 mini-batches
@@ -25,6 +28,9 @@ for epoch in range(..):
     running_loss = 0
 
     for inputs, labels in train_data:
+        ...
+        loss.backward()
+        optimizer.step()
         running_loss += loss.item() * inputs.size(0)
 
     epoch_loss = running_loss / len(train_data)
