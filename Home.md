@@ -1,7 +1,6 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
 * DataLoader
-* RunTime Optimization
 * Multi GPU
 * Transfer Learning
 * Tensorboard
