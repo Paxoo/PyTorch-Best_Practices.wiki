@@ -42,3 +42,8 @@
 > When you enable cudnn benchmark, what it does is, before beginning the training of your model it optimizes your model based on your inputs for maximum performance on the gpu. That is why when you start training with the benchmark=True, it takes some time before the actual training starts.
 > Now if your input size is changing at every iteration then it will do the optimization at every epoch, making the learning process slower.
 
+**Using multiple GPUs**
+Todo
+
+**Mixed Precision (AMP)**
+Todo
