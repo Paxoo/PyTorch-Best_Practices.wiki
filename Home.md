@@ -19,13 +19,6 @@ This repository introduces the fundamental concepts of PyTorch
 [Examples](https://github.com/jcjohnson/pytorch-examples)
 
 
-## Do's and Don't's
-**Avoid Numpy Code in the forward method of a nn.Module**
-> Numpy runs on the CPU and is slower than torch code. Since torch has been developed with being similar to numpy in mind most numpy functions are supported by PyTorch already.
-
-**Separate the DataLoader from the main Code**
-> The data loading pipeline should be independent of your main training code. PyTorch uses background workers for loading the data more efficiently and without disturbing the main training process.
-
 **How to keep my experiments reproducible?**
 ``` python
 torch.manual_seed(seed)
