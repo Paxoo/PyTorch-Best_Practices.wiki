@@ -1,6 +1,6 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
-* DataLoader
+* Custom Dataset, DataLoader
 * Save/load/resume best Model
 * Multi GPU
 * Transfer Learning
