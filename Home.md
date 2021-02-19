@@ -1,8 +1,6 @@
 Welcome to the PyTorch-Best_Practices wiki!
 
 ## Do's and Don't's
-[Good summary by IgorSusmelj](https://github.com/IgorSusmelj/pytorch-styleguide)
-
 **Avoid Numpy Code in the forward method of a nn.Module**
 > Numpy runs on the CPU and is slower than torch code. Since torch has been developed with being similar to numpy in mind most numpy functions are supported by PyTorch already.
 
@@ -20,3 +18,5 @@ torch.backends.cudnn.deterministic = True
 torch.backends.cudnn.benchmark = False
 torch.backends.cudnn.enabled = False
 ```
+
+[Good summary by IgorSusmelj](https://github.com/IgorSusmelj/pytorch-styleguide)
