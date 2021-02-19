@@ -30,3 +30,16 @@ for epoch in range(..):
     epoch_loss = running_loss / len(train_data)
     print(epoch_loss)
 ```
+
+## Custom Loss Function
+PyTorch comes with many standard loss functions available for you to use in the torch.nn module:
+[PyTorch Loss Functions](https://pytorch.org/docs/stable/nn.html#loss-functions)
+PyTorch makes it very easy to extend this and write your own custom loss function. Here is a dummy implementation of Cross Entropy Loss:
+```python
+def myCrossEntropyLoss(outputs, labels):
+    batch_size = outputs.size()[0]            # batch_size
+    outputs = F.log_softmax(outputs, dim=1)   # compute the log of softmax values
+    outputs = outputs[range(batch_size), labels] # pick the values corresponding to the labels
+    return -torch.sum(outputs)/num_examples
+
+```
