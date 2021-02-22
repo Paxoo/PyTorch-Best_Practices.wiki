@@ -35,6 +35,9 @@ Transforms are common image transformations. They can be chained together using 
 
 Example
 ```python
+import torch
+from torchvision import datasets, transforms
+
 train_transforms = transforms.Compose([
         transforms.RandomCrop(size=32),
         transforms.RandomRotation(degrees=90),
