@@ -45,7 +45,7 @@ train_transforms = transforms.Compose([
         transforms.ToTensor(),
         transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))
     ])
-train_dataset = datasets.CIFAR10(root=PathToImages,
+train_dataset = datasets.CustomDataset(root=PathToImages,
                                  train=True, 
                                  transform=train_transforms)
 ```
@@ -135,7 +135,7 @@ def main():
                                 sampler=RandomSampler(train_dataset),
                                 num_workers=args.num_workers,
                                 pin_memory=True,
-                                prefetch_factor = 2,
+                                prefetch_factor=2,
                                 drop_last=True)
 
     if training = True:
