@@ -40,15 +40,14 @@ from torchvision import datasets, transforms
 
 train_transforms = transforms.Compose([
         transforms.RandomCrop(size=32),
-        transforms.RandomRotation(degrees=90),
+        transforms.RandomRotation(degrees=90), # careful, it rotates the image with any number within the range of -90-90° (1,2,3,4,5,6,7..)
         transforms.RandomHorizontalFlip(),
         transforms.ToTensor(),
         transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))
     ])
-train_dataset = datasets.CIFAR10(root='cifar10',
+train_dataset = datasets.CIFAR10(root=PathToImages,
                                  train=True, 
-                                 **transform=train_transforms**, 
-                                 download=True)
+                                 transform=train_transforms)
 ```
 Use the following code for fixed seed.
 ```python
@@ -66,11 +65,85 @@ While the `Dataset` class is a nice way of containing data systematically, it se
 
 Example:
 ```python
-train_data_loader = data.DataLoader(train_dataset, 
-                                    batch_size=args.batch_size, 
-                                    shuffle=True,
-                                    drop_last=True,
-                                    num_workers=args.num_workers)
+train_data_loader = data.DataLoader(dataset=train_dataset, 
+                                    batch_size = args.batchsize,
+                                    shuffle=False,
+                                    sampler=RandomSampler(train_dataset),
+                                    num_workers=args.num_workers,
+                                    pin_memory=True,
+                                    prefetch_factor=2,
+                                    drop_last=True)
 ```
+
+## Best Practice
+```python
+import torch
+from torch.utils.data import Dataset, DataLoader
+from torchvision import transforms, datasets
+from PIL import Image
+import random
+
+class EBiMADataset(Dataset):
+    def __init__(self, root_dir, mode='train', rotation=False, transform=None):
+        self.blur_list = []
+        self.sharp_list = []
+        
+        self.root_dir = root_dir
+        self.mode = mode
+        self.transform = transform        
+        self.rotation = rotation  
+        
+        self.scan()
+
+    def scan(self):
+        # scan for images
+        
+    def __len__(self):
+        return len(self.blur_list)
+    
+    def __getitem__(self, idx):
+        blur_image = Image.open(self.blur_list[idx]).convert('RGB')
+        if len(self.sharp_list) > 0:
+            sharp_image = Image.open(self.sharp_list[idx]).convert('RGB')
+        
+        if self.rotation:
+            degree = random.choice([0, 90, 180, 270])
+            blur_image = transforms.functional.rotate(blur_image, degree) 
+            sharp_image = transforms.functional.rotate(sharp_image, degree)
+
+        if self.transform:
+            blur_image = self.transform(blur_image)
+            sharp_image = self.transform(sharp_image)
+
+        return {'blur_image': blur_image, 'blur_image_name': self.blur_list[idx], 'sharp_image': sharp_image}
+
+def main():
+   train_dataset = EBiMADataset(
+                    root_dir = 'Y:\\Institute\\IMFAA\\Messdaten\\05_EBiMA_Aufnahmen\\',
+                    mode = "train",
+                    rotation=True, # own rotation function, add custom transformation in Custom Dataset
+                    transform = transforms.Compose([
+                                     transforms.RandomCrop(size=256),
+                                     transforms.RandomHorizontalFlip(),
+                                     transforms.ToTensor(),
+                                     transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))
+    ]))
+
+    train_dataloader = DataLoader(dataset=train_dataset, 
+                                batch_size = args.batchsize,
+                                shuffle=False,
+                                sampler=RandomSampler(train_dataset),
+                                num_workers=args.num_workers,
+                                pin_memory=True,
+                                prefetch_factor = 2,
+                                drop_last=True)
+
+    if training = True:
+        model.train()
+        tq = tqdm(train_dataloader, ncols=80, smoothing=0, bar_format='{desc}|{bar}{r_bar}')
+        for iteration, images in enumerate(tq):
+             ...
+```
+
 
 
