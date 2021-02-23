@@ -115,7 +115,7 @@ class EBiMADataset(Dataset):
             blur_image = self.transform(blur_image)
             sharp_image = self.transform(sharp_image)
 
-        return {'blur_image': blur_image, 'blur_image_name': self.blur_list[idx], 'sharp_image': sharp_image}
+        return {'blur_image': blur_image, 'sharp_image': sharp_image}
 
 def main():
    train_dataset = EBiMADataset(
@@ -138,11 +138,15 @@ def main():
                                 prefetch_factor=2,
                                 drop_last=True)
 
-    if training = True:
-        model.train()
-        tq = tqdm(train_dataloader, ncols=80, smoothing=0, bar_format='{desc}|{bar}{r_bar}')
-        for iteration, images in enumerate(tq):
-             ...
+    for epoch in range(start_epoch, args.epochs):    
+        if args.training = True:
+            model.train()
+            tq = tqdm(train_dataloader, ncols=80, smoothing=0, bar_format='{desc}|{bar}{r_bar}')
+            for iteration, data in enumerate(tq):
+                 img, label = data
+                 img = img.cuda()
+                 label = label.cuda()
+                 ...
 ```
 
 
