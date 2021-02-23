@@ -76,5 +76,5 @@ def main():
                         'optimizer_state_dict': optimizer.state_dict(),
                         'loss': LOSS,
                         }
-                save_checkpoint(cpkt, 'model_checkpoint.ckpt')
+                save_checkpoint(cpkt, 'model_checkpoint.ckpt', True)
 ```
