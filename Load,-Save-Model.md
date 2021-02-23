@@ -43,3 +43,38 @@ model = Net()
 model.load_state_dict(torch.load(PATH))
 model.eval()
 ```
+
+## Saving best model
+```python
+def save_checkpoint(state, save_path: str, is_best: bool = False):
+    """Saves torch model to checkpoint file.
+    Args:
+        state (torch model state): State of a torch Neural Network
+        save_path (str): Destination path for saving checkpoint
+        is_best (bool): If ``True`` creates additional copy ``best_model.ckpt``
+    """
+    # save checkpoint
+    torch.save(state, save_path)
+
+    # copy best
+    if is_best:
+        shutil.copyfile(save_path, os.path.join(save_dir, 'best_model.ckpt'))
+
+def main():
+    ...
+    model.val()
+    val_best_accuracy = 0
+    with torch.no_grad():
+        for batch in val_loader:
+            ...
+            if current_accuracy > val_best_accuracy:
+                val_best_accuracy = current_accuracy
+                # save checkpoint
+                cpkt = {
+                        'epoch': EPOCH,
+                        'model_state_dict': model.state_dict(),
+                        'optimizer_state_dict': optimizer.state_dict(),
+                        'loss': LOSS,
+                        }
+                save_checkpoint(cpkt, 'model_checkpoint.ckpt')
+```
