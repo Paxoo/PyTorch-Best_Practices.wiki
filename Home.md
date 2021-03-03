@@ -1,6 +1,5 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
-* Save/load/resume best Model
 * Multi GPU
 * Transfer Learning
 * Tensorboard
