@@ -1,5 +1,7 @@
 [Official side](https://pytorch.org/tutorials/recipes/recipes/tuning_guide.html)
 
+[faster DL](https://efficientdl.com/faster-deep-learning-in-pytorch-a-guide/)
+
 ## General optimizations
 **Avoid Numpy Code in the forward method of a nn.Module**
 > Numpy runs on the CPU and is slower than torch code. Since torch has been developed with being similar to numpy in mind most numpy functions are supported by PyTorch already.
