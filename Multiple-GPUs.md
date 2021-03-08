@@ -137,6 +137,7 @@ if torch.distributed.get_rank() == 0:
 [Offical Guide](https://pytorch.org/tutorials/recipes/zero_redundancy_optimizer.html)
 
 ```python
+from torch.distributed.optim import ZeroRedundancyOptimizer
     ...
     # construct DDP model
     ddp_model = DDP(model, device_ids=[rank])
