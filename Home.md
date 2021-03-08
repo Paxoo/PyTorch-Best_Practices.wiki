@@ -1,11 +1,9 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
-* Multi GPU
 * Transfer Learning
 * Tensorboard
 * Hyperparameter Tuning
 * Performance Profiling
-* Mixed Precisioin (AMP)
 
 ## Tutorials
 Offical: 
