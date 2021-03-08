@@ -57,6 +57,8 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 
 def init_process(rank, args):
     if args.distributed:
+        torch.manual_seed(0)
+        torch.cuda.manual_seed(0)
         os.environ['MASTER_ADDR'] = 'localhost'
         os.environ['MASTER_PORT'] = '8888'
 
@@ -73,7 +75,6 @@ def train(rank, args):
     print(f"Rank {rank}/{n_GPUs} training process initialized.\n")
 
     # create model and move it to GPU with id rank
-    torch.manual_seed(0)
     torch.cuda.set_device(rank)
     model = ConvNet().cuda(rank)
     model = DDP(model, device_ids=[rank])
