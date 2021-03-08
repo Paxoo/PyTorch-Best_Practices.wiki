@@ -132,3 +132,29 @@ if torch.distributed.get_rank() == 0:
             print("=> no checkpoint found at '{}'".format(args.resume))
         dist.barrier()
 ```
+
+## Shard Optimizer States
+[Offical Guide](https://pytorch.org/tutorials/recipes/zero_redundancy_optimizer.html)
+
+```python
+    ...
+    # construct DDP model
+    ddp_model = DDP(model, device_ids=[rank])
+
+    # define loss function and optimizer
+    loss_fn = nn.MSELoss()
+    if args.use_zero:
+        optimizer = ZeroRedundancyOptimizer(
+            ddp_model.parameters(),
+            optimizer_class=torch.optim.Adam,
+            lr=0.01
+        )
+    else:
+        optimizer = torch.optim.Adam(ddp_model.parameters(), lr=0.01)
+
+    ....
+    # forward pass
+    # backward pass
+    # update parameters
+    optimizer.step()
+```
