@@ -45,7 +45,7 @@
 > Now if your input size is changing at every iteration then it will do the optimization at every epoch, making the learning process slower.
 
 **Using multiple GPUs**
-Todo
+[nGPUs](https://github.com/Paxoo/PyTorch-Best_Practices/wiki/Multiple-GPUs)
 
 **Mixed Precision (AMP)**
-Todo
+[AMP](https://github.com/Paxoo/PyTorch-Best_Practices/wiki/Automatic-Mixed-Precision)
