@@ -1,7 +1,6 @@
 Welcome to the PyTorch-Best_Practices wiki!
 ## ToDo
 * Transfer Learning
-* Tensorboard
 * Hyperparameter Tuning
 * Performance Profiling
 
