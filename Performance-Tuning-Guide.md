@@ -35,6 +35,12 @@
 > optimizer.zero_grad(set_to_none=True)
 > ```
 
+**Disable Debugging APIs**
+```python
+torch.autograd.set_detect_anomaly(False)
+torch.autograd.profiler.profile(enabled=False)
+```
+
 
 ## GPU specific optimizations
 **Enable cuDNN auto-tuner**
