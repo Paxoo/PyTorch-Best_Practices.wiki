@@ -22,7 +22,7 @@ writer.add_graph(model, images)
 
 # Hyperparameters
 # hparam_dict, metric_dict
-writer.add_hparams({'lr': learning_rate, 'bsize': batch_size}, {'hparam/accuracy':acc, 'hparam/loss': loss, 'hparam/SSIM'_: ssim})
+writer.add_hparams({'lr': learning_rate, 'bsize': batch_size}, {'hparam/accuracy':acc, 'hparam/loss': loss, 'hparam/SSIM': ssim})
 
 writer.close()
 ```
