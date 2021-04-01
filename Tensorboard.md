@@ -28,4 +28,4 @@ writer.close()
 ```
 
 ## Run Tensorboad
-> tensorboard --logdir=runs
+> tensorboard --logdir=runs --host=IP --port=PORT
